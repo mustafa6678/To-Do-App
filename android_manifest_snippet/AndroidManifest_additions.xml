@@ -1,0 +1,35 @@
+<!--
+  These are ADDITIONS to merge into android/app/src/main/AndroidManifest.xml
+  after you run `flutter create .` in this project (see README.md).
+  Do not replace the whole file — merge these permission/receiver entries in.
+-->
+
+<!-- Put these <uses-permission> tags as direct children of <manifest>, above <application> -->
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+<uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+<uses-permission android:name="android.permission.WAKE_LOCK" />
+<uses-permission android:name="android.permission.VIBRATE" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+<!--
+  Put these inside <application ...> ... </application>, as siblings of
+  the existing <activity> block. They belong to the
+  flutter_local_notifications plugin and are what make alarms survive
+  a device reboot and fire via the OS AlarmManager even while the app
+  process is not running.
+-->
+<receiver
+    android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
+    android:exported="false" />
+
+<receiver
+    android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"
+    android:exported="false">
+    <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+        <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+    </intent-filter>
+</receiver>
